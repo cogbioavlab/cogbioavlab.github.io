@@ -79,12 +79,16 @@
     route();
   }
 
-  /* News, resources, album */
+  /* News, resources, teaching, album */
   if ($("news")) $("news").innerHTML = NEWS.map(n => `<article class="pub"><div><h3>${n.link ? `<a href="${esc(n.link)}" ${ext}>${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.text)}</p></div><div class="side"><time>${esc(n.date)}</time></div></article>`).join("") || empty("No news yet", "Lab updates and announcements will appear here.");
-  if ($("resources")) {
-    $("resources").innerHTML = RESOURCES.map(r => `<article class="pub"><div><h3><a href="${esc(r.link)}" ${ext}>${esc(r.title)}</a></h3><p>${esc(r.text)}</p></div>${r.label ? `<div class="side"><span class="tag">${esc(r.label)}</span></div>` : ""}</article>`).join("");
-    $("res-block").hidden = !RESOURCES.length;
-    $("teaching").innerHTML = TEACHING.map(c => `<li><span>${esc(c.code)}</span><strong>${c.link ? `<a href="${esc(c.link)}" ${ext}>${esc(c.name)}</a>` : esc(c.name)}</strong>${c.level ? `<em>${esc(c.level)}</em>` : ""}</li>`).join("");
+  if ($("resources")) $("resources").innerHTML = RESOURCES.map(r => `<article class="pub"><div><h3><a href="${esc(r.link)}" ${ext}>${esc(r.title)}</a></h3><p>${esc(r.text)}</p></div>${r.label ? `<div class="side"><span class="tag">${esc(r.label)}</span></div>` : ""}</article>`).join("") || empty("No resources yet", "Datasets and tools from the lab will appear here.");
+
+  /* Teaching */
+  if ($("teaching")) {
+    const ready = TEACHING.filter(c => c.link), other = TEACHING.filter(c => !c.link);
+    $("courses").innerHTML = ready.map(c => `<article><span>${esc(c.code)}</span><h3><a href="${esc(c.link)}" ${ext}>${esc(c.name)}</a></h3><p>${esc(c.text)}</p><p class="has">${esc(c.has)}</p><div class="open" aria-hidden="true">Open course materials ${icon("arrow-right")}</div></article>`).join("");
+    $("other-courses").hidden = !other.length;
+    $("teaching").innerHTML = other.map(c => `<li><span>${esc(c.code)}</span><strong>${esc(c.name)}</strong>${c.level ? `<em>${esc(c.level)}</em>` : ""}</li>`).join("");
   }
   if ($("album")) $("album").innerHTML = ALBUM.length ? `<div class="photos">${ALBUM.map(a => `<figure><img src="${esc(a.photo)}" alt="${esc(a.caption)}" loading="lazy"><figcaption>${esc(a.caption)}</figcaption></figure>`).join("")}</div>` : empty("No photos yet", "Pictures from lab meetings and events will appear here.");
 }

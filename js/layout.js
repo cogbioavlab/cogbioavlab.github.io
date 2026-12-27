@@ -13,7 +13,7 @@ const ext = 'target="_blank" rel="noopener noreferrer"';
   const left = item("home", "index.html", "Home") + maybe("news", "news.html", "News", NEWS)
     + drop("m-lab", "Lab", groups.map(g => `<li><a href="members.html#${g[0]}">${g[1]}</a></li>`).join(""), "members", "members.html")
     + drop("m-pub", "Publication", pubTypes.map(t => `<li><a href="publications.html#${t[1]}">${t[2]}</a></li>`).join(""), "publications", "publications.html");
-  const right = maybe("resources", "resources.html", "Resources", [...RESOURCES, ...TEACHING]) + maybe("album", "album.html", "Album", ALBUM)
+  const right = item("teaching", "teaching.html", "Teaching") + maybe("resources", "resources.html", "Resources", RESOURCES) + maybe("album", "album.html", "Album", ALBUM)
     + drop("m-soc", "Social", LAB.social.map(s => `<li><a href="${esc(s.url)}" ${ext}>${icon(s.icon)}${esc(s.label)}</a></li>`).join(""), "")
     + `<li><a href="${esc(LAB.profile)}" ${ext}>Profile</a></li>`;
 

@@ -22,7 +22,7 @@ On GitHub, open a file, press the pencil, edit, and commit. Each file starts wit
 |---|---|
 | Members, alumni, collaborators | `data/members.js` (photos go in `images/members/`) |
 | Publications | `data/publications.js` |
-| News, resources, courses, album | `data/updates.js` (album photos go in `images/album/`) |
+| News, resources, teaching (courses), album | `data/updates.js` (album photos go in `images/album/`) |
 | Email, Social menu, hiding empty pages | `data/config.js` |
 | About text and research areas | `index.html` |
 | Logo | replace `images/logo.png` (square, transparent corners) |

@@ -96,3 +96,9 @@ footer{background:var(--deep);color:#c6d5ee;font-size:15px}footer .wrap{display:
 .bar i,footer strong i{font-style:normal;color:#5cbcf8}
 .bar b,footer b{color:#ff8a3c}
 .tags{display:flex;gap:6px}.pub .venue+.venue{margin-top:2px;color:#94400a}
+/* Course cards on the Resources page */
+.course-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.course-cards article{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--tint);border-radius:16px;padding:26px 28px;transition:box-shadow .2s,transform .2s}.course-cards article:hover{box-shadow:0 12px 32px #0a1d4a2e;transform:translateY(-3px)}
+.course-cards span{color:var(--blue);font-weight:500;font-size:15px}.course-cards h3{font-size:21px}.course-cards h3 a{color:var(--ink);text-decoration:none}.course-cards h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}.course-cards p{color:var(--soft);font-size:15px}.course-cards .has{color:var(--ink);font-weight:500}
+.open{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}.course-cards article:hover .open{color:#b8500c}.more{margin:44px 0 14px}
+@media(max-width:760px){.course-cards{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1081px) and (max-width:1240px){#menu a,#menu button{padding:0 9px}#menu>ul{gap:0}}
