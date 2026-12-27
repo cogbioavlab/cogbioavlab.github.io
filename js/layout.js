@@ -27,6 +27,11 @@ const ext = 'target="_blank" rel="noopener noreferrer"';
     <a class="logo" href="index.html"><img src="images/logo.png" width="144" height="144" alt="CogBioAV Lab home"></a>
   </header>`);
 
+  /* When the page is scrolled past the top bar, the logo shrinks into the menu (see "Scrolled header" in site.css). */
+  const top = document.querySelector(".top");
+  const shrink = () => top.classList.toggle("scrolled", scrollY > 40);
+  addEventListener("scroll", shrink, { passive: true }); shrink();
+
   const nav = document.querySelector(".top nav"), burger = nav.querySelector(".burger");
   const closeAll = keep => nav.querySelectorAll(".drop > button").forEach(b => { if (b !== keep) b.setAttribute("aria-expanded", "false"); });
   nav.addEventListener("click", e => {

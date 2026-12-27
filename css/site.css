@@ -102,3 +102,10 @@ footer{background:var(--deep);color:#c6d5ee;font-size:15px}footer .wrap{display:
 .open{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}.course-cards article:hover .open{color:#b8500c}.more{margin:44px 0 14px}
 @media(max-width:760px){.course-cards{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1081px) and (max-width:1240px){#menu a,#menu button{padding:0 9px}#menu>ul{gap:0}}
+/* Scrolled header: the top bar scrolls away, the menu stays, and the logo shrinks to fit inside it */
+html{scroll-padding-top:90px}.top{top:-46px}
+.logo{transition:top .5s ease-in-out,box-shadow .5s ease-in-out}.logo img{transition:width .5s ease-in-out,height .5s ease-in-out}
+#menu{width:100%;max-width:1200px;margin-inline:auto}
+.top.scrolled .logo{top:50px;box-shadow:0 2px 8px #050f2b40}.top.scrolled .logo img{width:58px;height:58px}
+@media(min-width:1081px){#menu{transition:max-width .5s ease-in-out}#menu>ul{transition:width .5s ease-in-out}.top.scrolled #menu{max-width:1040px}.top.scrolled #menu>ul{width:calc(50% - 44px)}}
+@media(max-width:1080px){.top.scrolled .logo{top:49px}.top.scrolled .logo img{width:50px;height:50px}.top.scrolled [aria-expanded=true]+#menu{padding-top:4px}#menu{max-height:calc(100dvh - 60px)}}
