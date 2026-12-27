@@ -1,0 +1,70 @@
+/* LAB MEMBERS. To add someone, copy one { ... } block, paste it in the right group, and edit it.
+   photo:  file name inside images/members/ (leave it out to show the first letter instead)
+   role:   job title, if any
+   email, phone: optional, shown in the person's box to everyone who visits
+   links:  website, scholar, researchgate, linkedin, github  (all optional)
+   topics: used by the filter buttons on the Lab page
+   To move someone to Alumni, cut the block and paste it under "alumni". */
+const MEMBERS = {
+  pi: [
+    { name: "Md Mahbub E Noor", photo: "noor.jpg", role: "Assistant Professor", degree: "PhD (ongoing)",
+      email: "mmenoor@bu.ac.bd", phone: "01718916201", /* remove the phone part to hide your number */
+      about: ["Principal investigator of the CogBioAV Lab."],
+      links: { website: "https://bu.ac.bd/department/CSE/profile/MHBCSE", scholar: "https://scholar.google.com/citations?user=m1-ncl4AAAAJ&hl=en",
+               researchgate: "https://www.researchgate.net/profile/Md-Mahbub-E-Noor", linkedin: "https://www.linkedin.com/in/md-mahbub-e-noor/" } },
+  ],
+
+  current: [
+    { name: "Shaida Khanom Sharna", photo: "sharna.jpg", degree: "BSc (session 2021-22)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"],
+      links: { website: "https://shaidakhanom.netlify.app/", linkedin: "https://www.linkedin.com/in/shaida-khanom-sharna", github: "https://github.com/swarnacse19" } },
+    { name: "Md Mahruf Alam", photo: "mahruf.jpg", degree: "BSc (session 2021-22)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"],
+      links: { website: "https://portfoliominisowad.netlify.app/", linkedin: "https://www.linkedin.com/in/md-mahruf-alam-sowad-397aaa309/", github: "https://github.com/miniSOWAD" } },
+    { name: "Baishakhi Bir", degree: "BSc (session 2020-21)",
+      about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
+    { name: "Shantanu Mandal", degree: "BSc (session 2020-21)",
+      about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
+    { name: "Md. Ahad", degree: "BSc (session 2020-21)",
+      about: ["Speech enhancement using ML/DL"], topics: ["Speech enhancement"] },
+    { name: "Mosa. Tahira Akteri Anee", degree: "BSc (session 2020-21)",
+      about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
+    { name: "Md. Shariful Islam", degree: "BSc (session 2020-21)",
+      about: ["Speech enhancement using ML/DL"], topics: ["Speech enhancement"] },
+    { name: "Md. Nazmul Hasan", degree: "BSc (session 2021-22)",
+      about: ["Optimizing ML/DL models"], topics: ["ML/DL methods"] },
+    { name: "Abdus Sakur", photo: "sakur.jpg", degree: "BSc (session 2021-22)",
+      about: ["Dysarthric speech severity assessment using ML/DL models"], topics: ["Dysarthric speech"] },
+    { name: "Nabiha Taieba Nuha", degree: "BSc (session 2018-19), MSc (session 2022-23)",
+      about: ["Predicting mental health conditions", "Deepfake audio detection using ML/DL"], topics: ["Deepfake audio", "Healthcare AI"] },
+    { name: "Md. Tariqul Islam", photo: "tariqul.jpg", degree: "BSc (session 2018-19), MSc (session 2022-23)",
+      about: ["Autism spectrum detection using multi-modal features", "Speech enhancement using ML/DL"], topics: ["Speech enhancement", "Healthcare AI"] },
+    { name: "Md. Tarikul Islam Sumon", photo: "sumon.jpg", role: "Software Engineer", degree: "MSc (session 2021-22)",
+      about: ["Audio-based danger detection systems"], topics: ["Audio events"] },
+    { name: "Sadia Afrin Tarin", photo: "tarin.jpg", degree: "MSc (session 2021-22)",
+      about: ["Deepfake audio detection"], topics: ["Deepfake audio"] },
+  ],
+
+  /* This group appears on the page and in the menu as soon as someone is added. */
+  technical: [
+  ],
+
+  alumni: [
+    { name: "Sakline Mustak", role: "Software Engineer", degree: "BSc in CSE (session 2017-18)",
+      about: ["Building an application for speech enhancement"], topics: ["Speech enhancement"] },
+    { name: "Md Fayjullah", degree: "BSc (session 2018-19)",
+      about: ["Bengali audio-visual speech recognition"], topics: ["Audio-visual speech"] },
+    { name: "Deepanwita Roy", photo: "deepanwita.jpg", degree: "BSc (session 2019-20)",
+      about: ["Dysarthric speech classification using deep learning models"], topics: ["Dysarthric speech"] },
+  ],
+
+  collaborators: [
+    { name: "Deblina Mazumder Setu", degree: "MSc (session 2021-22)",
+      about: ["LLMs for education", "Healthcare fraud detection"], topics: ["Healthcare AI", "Language models"] },
+    { name: "Md. Minhaz Ul Islam (Moon)", photo: "minhaz.jpg", role: "Lecturer in CSE at UGV", degree: "MSc (session 2021-22)",
+      about: ["Bengali audio-visual speech processing", "Dysarthric speech classification and severity assessment"], topics: ["Audio-visual speech", "Dysarthric speech"] },
+    { name: "Md Rahat", photo: "rahat.jpg", role: "Software Engineer", degree: "MSc (session 2021-22)",
+      about: ["Works on biomedical topics", "Helped develop the lab website"], topics: ["Healthcare AI"],
+      links: { website: "https://rahatcse5bu.vercel.app", scholar: "https://scholar.google.com/citations?user=WRNwx2UAAAAJ", linkedin: "https://linkedin.com/in/rahatcse5bu", github: "https://github.com/rahatcse5bu" } },
+  ],
+};

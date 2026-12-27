@@ -1,0 +1,90 @@
+/* Fills each page from the lists in the data folder. */
+{
+  const $ = id => document.getElementById(id);
+  const LINKS = { website: ["globe", "Website"], scholar: ["graduation-cap", "Google Scholar"], researchgate: ["researchgate", "ResearchGate"], linkedin: ["linkedin-in", "LinkedIn"], github: ["github", "GitHub"] };
+  const links = (m, text) => Object.entries(LINKS).filter(([k]) => m.links?.[k]).map(([k, [ic, label]]) =>
+    `<a href="${esc(m.links[k])}" ${ext}${text ? "" : ` aria-label="${label}: ${esc(m.name)}" title="${label}"`}>${icon(ic)}${text ? label : ""}</a>`).join("");
+  const letter = n => n.replace(/^(Md\.?|Mosa\.)\s+/, "")[0];
+  const face = m => m.photo ? `<img class="face" src="images/members/${esc(m.photo)}" alt="" width="88" height="88" loading="lazy">` : `<span class="face" aria-hidden="true">${esc(letter(m.name))}</span>`;
+  const list = a => `<ul class="about">${a.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  const authors = s => esc(s).replace(/\*(.+?)\*/g, "<b>$1</b>");
+  const plain = p => `${p.authors.replace(/\*/g, "")} (${p.year}). ${p.title}. ${p.venue}.${p.link ? " " + p.link : ""}`;
+  const GROUPS = [["current", "Current lab members", "Active researchers in the lab", "Lab member"], ["technical", "Technical collaborators", "People who build and support the lab's tools", "Technical collaborator"], ["alumni", "Alumni", "Former lab members and graduates", "Alumni"], ["collaborators", "Collaborators", "External research partners", "Collaborator"]];
+  const isType = (p, t) => !t || p.type === t || (t === "conference" && !!p.conference);
+  const tag = t => `<span class="tag ${t}">${PUB_TYPES.find(x => x[0] === t)?.[3] || "Paper"}</span>`;
+  const pub = (p, i, copy) => `<article class="pub"><div><h3>${p.link ? `<a href="${esc(p.link)}" ${ext}>${esc(p.title)}</a>` : esc(p.title)}</h3><p>${authors(p.authors)}</p><p class="venue">${p.conference ? "Journal: " : ""}${esc(p.venue)}</p>${p.conference ? `<p class="venue">First presented at: ${esc(p.conference)}</p>` : ""}</div>
+    <div class="side"><span class="tags">${p.conference ? tag("conference") : ""}${tag(p.type)}</span>${copy ? `<button type="button" data-copy="${i}">${icon("copy")}<span>Copy citation</span></button>` : ""}</div></article>`;
+  const empty = (t, s) => `<div class="empty"><img src="images/logo.png" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
+  const all = GROUPS.flatMap(([k, , , label]) => MEMBERS[k].map(m => ({ ...m, group: k, label })));
+  const piAt = all.push({ ...MEMBERS.pi[0], group: "pi", label: "Principal Investigator" }) - 1;
+  const reach = m => (m.email ? `<a class="btn" href="mailto:${esc(m.email)}">${icon("envelope")}${esc(m.email)}</a>` : "") + (m.phone ? `<a href="tel:${esc(m.phone)}">${icon("phone")}${esc(m.phone)}</a>` : "");
+
+  /* Home */
+  if ($("people")) {
+    const now = MEMBERS.current;
+    $("people").innerHTML = now.map(m => `<a href="members.html#current" title="${esc(m.name)}">${face(m)}<span>${esc(m.name)}</span></a>`).join("");
+    $("count").textContent = `${now.length} current members, ${MEMBERS.alumni.length} alumni and ${MEMBERS.collaborators.length} collaborators`;
+    $("recent").innerHTML = PUBLICATIONS.slice(0, 4).map((p, i) => pub(p, i)).join("");
+  }
+
+  /* Lab */
+  if ($("groups")) {
+    const pi = MEMBERS.pi[0];
+    $("pi-card").innerHTML = `<img src="images/members/${esc(pi.photo)}" alt="${esc(pi.name)}" width="440" height="440"><div><h2><button type="button">${esc(pi.name)}</button></h2><p class="role">${esc(pi.role)}, ${esc(pi.degree)}</p><p>Department of CSE, University of Barishal</p>${pi.about.map(t => `<p>${esc(t)}</p>`).join("")}<div class="btns">${reach(pi)}${links(pi, true)}</div></div>`;
+    $("groups").innerHTML = GROUPS.filter(([k]) => MEMBERS[k].length).map(([k, title, sub]) => `<section id="${k}"><div class="head"><div><h2>${title}</h2><p>${sub}</p></div><span class="n">${MEMBERS[k].length} ${MEMBERS[k].length === 1 ? "person" : "people"}</span></div><div class="cards">${
+      all.map((m, i) => m.group !== k ? "" : `<article class="card" data-i="${i}">${face(m)}<div><h3><button type="button" data-open="${i}">${esc(m.name)}</button></h3>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p></div>${list(m.about)}<div class="icons">${links(m)}</div></article>`).join("")}</div></section>`).join("");
+
+    const topics = [...new Set(all.flatMap(m => m.topics || []))];
+    let topic = "";
+    $("topics").innerHTML = ["", ...topics].map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${!t}">${esc(t || "Everyone")}</button>`).join("");
+    const show = () => {
+      const q = $("find").value.trim().toLowerCase(); let total = 0;
+      document.querySelectorAll("#groups section").forEach(s => { let n = 0;
+        s.querySelectorAll(".card").forEach(c => { const m = all[c.dataset.i]; const ok = (!topic || (m.topics || []).includes(topic)) && [m.name, m.role, m.degree, ...m.about].join(" ").toLowerCase().includes(q); c.hidden = !ok; n += ok; });
+        s.hidden = !n; total += n; s.querySelector(".n").textContent = `${n} ${n === 1 ? "person" : "people"}`; });
+      $("none").hidden = total > 0;
+    };
+    $("find").addEventListener("input", show);
+    $("topics").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; topic = b.dataset.t; $("topics").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); });
+
+    const box = $("member"); let at = 0;
+    const visible = () => [piAt, ...[...document.querySelectorAll("#groups .card")].filter(c => !c.hidden && !c.parentNode.parentNode.hidden).map(c => +c.dataset.i)];
+    const open = i => { at = i; const m = all[i];
+      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${list(m.about)}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
+      if (!box.open) box.showModal(); };
+    const step = d => { const v = visible(); open(v[(v.indexOf(at) + d + v.length) % v.length]); };
+    $("groups").addEventListener("click", e => { if (e.target.closest("a")) return; const c = e.target.closest(".card"); if (c) open(+c.dataset.i); });
+    $("pi-card").addEventListener("click", e => { if (!e.target.closest("a")) open(piAt); });
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest("[data-close]")) box.close(); else if (e.target.closest("[data-prev]")) step(-1); else if (e.target.closest("[data-next]")) step(1); });
+    box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
+  /* Publications */
+  if ($("pubs")) {
+    let type = PUB_TYPES.find(t => !t[0]);
+    $("ptypes").innerHTML = [type, ...PUB_TYPES.filter(t => t !== type && (LAB.showEmptyPages || PUBLICATIONS.some(p => isType(p, t[0]))))].map(t => `<a href="#${t[1]}">${t[0] ? t[2] : "All"} (${PUBLICATIONS.filter(p => isType(p, t[0])).length})</a>`).join("");
+    const show = () => {
+      const q = $("pfind").value.trim().toLowerCase();
+      const hit = PUBLICATIONS.map((p, i) => [p, i]).filter(([p]) => isType(p, type[0]) && (plain(p) + " " + (p.conference || "")).toLowerCase().includes(q));
+      $("ptypes").querySelectorAll("a").forEach(a => a.hash === "#" + type[1] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+      $("pubs").innerHTML = [...new Set(hit.map(([p]) => p.year))].map(y => `<section class="year"><h2>${y}</h2><div>${hit.filter(([p]) => p.year === y).map(([p, i]) => pub(p, i, true)).join("")}</div></section>`).join("") || `<p class="none">${q ? "Nothing matches that search." : "Nothing listed here yet."}</p>`;
+    };
+    const route = () => { const h = location.hash.slice(1); type = PUB_TYPES.find(t => t[1] === h) || PUB_TYPES.find(t => !t[0]); show(); };
+    $("pfind").addEventListener("input", show);
+    addEventListener("hashchange", route);
+    $("pubs").addEventListener("click", async e => { const b = e.target.closest("[data-copy]"); if (!b) return; const s = b.querySelector("span");
+      try { await navigator.clipboard.writeText(plain(PUBLICATIONS[b.dataset.copy])); s.textContent = "Copied"; } catch { s.textContent = "Couldn't copy"; }
+      setTimeout(() => { s.textContent = "Copy citation"; }, 1800); });
+    route();
+  }
+
+  /* News, resources, album */
+  if ($("news")) $("news").innerHTML = NEWS.map(n => `<article class="pub"><div><h3>${n.link ? `<a href="${esc(n.link)}" ${ext}>${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.text)}</p></div><div class="side"><time>${esc(n.date)}</time></div></article>`).join("") || empty("No news yet", "Lab updates and announcements will appear here.");
+  if ($("resources")) {
+    $("resources").innerHTML = RESOURCES.map(r => `<article class="pub"><div><h3><a href="${esc(r.link)}" ${ext}>${esc(r.title)}</a></h3><p>${esc(r.text)}</p></div>${r.label ? `<div class="side"><span class="tag">${esc(r.label)}</span></div>` : ""}</article>`).join("");
+    $("res-block").hidden = !RESOURCES.length;
+    $("teaching").innerHTML = TEACHING.map(c => `<li><span>${esc(c.code)}</span><strong>${c.link ? `<a href="${esc(c.link)}" ${ext}>${esc(c.name)}</a>` : esc(c.name)}</strong>${c.level ? `<em>${esc(c.level)}</em>` : ""}</li>`).join("");
+  }
+  if ($("album")) $("album").innerHTML = ALBUM.length ? `<div class="photos">${ALBUM.map(a => `<figure><img src="${esc(a.photo)}" alt="${esc(a.caption)}" loading="lazy"><figcaption>${esc(a.caption)}</figcaption></figure>`).join("")}</div>` : empty("No photos yet", "Pictures from lab meetings and events will appear here.");
+}
