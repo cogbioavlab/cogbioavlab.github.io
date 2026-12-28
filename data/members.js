@@ -4,6 +4,7 @@
    email, phone: optional, shown in the person's box to everyone who visits
    interests: research interests, shown in the person's box (optional)
    achievements: awards and contests, shown in the person's box (optional)
+   papers: papers outside the lab's own list, shown in the person's box (optional). Lab papers go in publications.js
    links:  website, scholar, researchgate, orcid, linkedin, github  (all optional)
    degree: write it like "BSc (session 2021-22)". Current members are put in session blocks from this
    topics: used by the filter buttons on the Lab page
@@ -49,6 +50,15 @@ const MEMBERS = {
       about: ["Bengali voice conversion"], topics: ["Voice conversion"],
       interests: ["Pathological speech", "Emotion recognition", "Target extraction"],
       links: { github: "https://github.com/dasdola" } },
+    { name: "Arafat Rahman Sijan", photo: "sijan.jpg", degree: "BSc (session 2023-24)",
+      about: ["Adversarial noise attacks and fast detection methods on audio"], topics: ["Audio security"],
+      interests: ["Adversarial AI and LLM security", "Audio adversarial attacks and speech enhancement", "Offensive and defensive cybersecurity", "Unsupervised learning"],
+      achievements: ["35th of 6,744 teams, Hack The Box Cyber Apocalypse CTF 2026 (Team Mutex19)", "148th of 589, Hack The Box Global Cyber Skills Benchmark 2026", "Youth Empowerment Fund grant, EU and Global Youth Mobilization (2026)"],
+      papers: [
+        { title: "Causal Machine Learning for Infrastructure Investment Efficiency in Environmental Management: A Double Machine Learning and Causal Forest Approach", venue: "ICNDIA 2026, IEEE", author: "Third author", link: "https://doi.org/10.1109/ICNDIA68971.2026.11794183" },
+        { title: "Sustainability-Driven Unsupervised Learning for Municipal Waste Management Archetype Discovery", venue: "IC2PCT 2026, IEEE", author: "Fourth author", link: "https://doi.org/10.1109/IC2PCT68894.2026.11584412" },
+      ],
+      links: { website: "https://portfolio-mocha-beta-56.vercel.app/", linkedin: "https://www.linkedin.com/in/arafat-rahman-sijan/", github: "https://github.com/AR-Sijan" } },
     { name: "Baishakhi Bir", degree: "BSc (session 2020-21)",
       about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
     { name: "Shantanu Mandal", photo: "shantanu.jpg", degree: "BSc (session 2020-21)",

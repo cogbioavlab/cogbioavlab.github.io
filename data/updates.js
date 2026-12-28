@@ -13,7 +13,7 @@ const EXPLORE = [
   { title: "Assistive technology", icon: "ear-listen", topics: ["Dysarthric speech"], text: "Help people with speech or hearing difficulties communicate." },
   { title: "Audio-visual AI", icon: "eye", topics: ["Audio-visual speech", "Audio events"], text: "Read lips, recognise emotion and detect danger from sound and video." },
   { title: "Bengali speech recognition", icon: "microphone-lines", topics: [], text: "Turn Bengali speech into text, even in noisy places." },
-  { title: "Audio security", icon: "shield-halved", topics: [], text: "Find weaknesses in voice systems and defend them against attacks." },
+  { title: "Audio security", icon: "shield-halved", topics: ["Audio security"], text: "Find weaknesses in voice systems and defend them against attacks." },
   { title: "Audio forensics", icon: "magnifying-glass", topics: [], text: "Make unclear recordings easier to hear and check if they are genuine, to support investigations." },
 ];
 
