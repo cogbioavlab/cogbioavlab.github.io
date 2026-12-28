@@ -19,12 +19,12 @@ const ext = 'target="_blank" rel="noopener noreferrer"';
 
   document.body.insertAdjacentHTML("afterbegin", `<a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <div class="bar"><div class="wrap"><span>Welcome to CogBio<i>A</i><b>V</b> Lab</span><a href="index.html#contact">${icon("envelope")}Contact us</a></div></div>
+    <div class="bar"><div class="wrap"><span>Welcome to <i>C</i>og<b>B</b>ioAV Lab</span><a href="index.html#contact">${icon("envelope")}Contact us</a></div></div>
     <nav aria-label="Main"><div class="wrap">
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu">${icon("bars")}<span>Menu</span></button>
       <div id="menu"><ul>${left}</ul><ul>${right}</ul></div>
     </div></nav>
-    <a class="logo" href="index.html"><img src="images/logo.png?v=20261228h" width="144" height="144" alt="CogBioAV Lab home"><img class="mini" src="images/logo-small.png" width="144" height="144" alt=""></a>
+    <a class="logo" href="index.html"><img src="images/logo.png?v=20261228i" width="144" height="144" alt="CogBioAV Lab home"><img class="mini" src="images/logo-small.png" width="144" height="144" alt=""></a>
   </header>`);
 
   /* When the page is scrolled past the top bar, the logo shrinks into the menu (see "Scrolled header" in site.css). */
@@ -46,7 +46,7 @@ const ext = 'target="_blank" rel="noopener noreferrer"';
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
   document.addEventListener("DOMContentLoaded", () => document.body.insertAdjacentHTML("beforeend", `<footer><div class="wrap">
-    <div><strong>CogBio<i>A</i><b>V</b> Lab</strong><p>${esc(LAB.name)}</p></div>
+    <div><strong><i>C</i>og<b>B</b>ioAV Lab</strong><p>${esc(LAB.name)}</p></div>
     <p>Department of Computer Science and Engineering<br>University of Barishal, Bangladesh<br><a href="mailto:${esc(LAB.email)}">${esc(LAB.email)}</a></p>
     <p>© ${new Date().getFullYear()} CogBioAV Laboratory.<br>All rights reserved.</p></div></footer>`));
 }
