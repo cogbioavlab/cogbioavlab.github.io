@@ -25,7 +25,7 @@ On GitHub, open a file, press the pencil, edit, and commit. Each file starts wit
 | "What you can explore", news, resources, teaching (courses), album | `data/updates.js` (album photos go in `images/album/`) |
 | Email, Social menu, hiding empty pages | `data/config.js` |
 | About text and research areas | `index.html` |
-| Logo | replace `images/logo.png` (square, transparent corners) |
+| Logo | replace `images/logo.png` (full logo) and `images/logo-small.png` (brain only, used in the shrunken menu); both square with transparent corners. `images/favicon.png` is the browser-tab icon |
 
 If a page's lists disappear after an edit, a comma or quotation mark is probably missing. In GitHub, open the file's **History** to restore the last version.
 

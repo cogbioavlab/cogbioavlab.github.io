@@ -126,3 +126,6 @@ html{scroll-padding-top:90px}.top{top:-46px}
 @media(hover:hover){#people a:hover .tip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0)}}#people a:focus-visible .tip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0)}
 /* Principal investigator's short bio */
 .bio{max-width:66ch}#member .bio+.bio,#pi-card .bio+.bio{margin-top:10px}#pi-card .bio{margin-top:14px}
+/* Full logo at the top of the page, brain-only logo in the shrunken menu */
+.logo img{transition:width .5s ease-in-out,height .5s ease-in-out,opacity .35s ease-in-out}.logo .mini{position:absolute;top:0;left:0;opacity:0}.top.scrolled .logo img{opacity:0}.top.scrolled .logo .mini{opacity:1}
+@media(hover:none){.tip{display:none}}
