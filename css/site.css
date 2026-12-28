@@ -124,3 +124,5 @@ html{scroll-padding-top:90px}.top{top:-46px}
 #people a{position:relative;align-content:start}.tip{position:absolute;z-index:5;bottom:calc(100% + 12px);left:50%;width:270px;transform:translate(calc(-50% + var(--dx,0px)),6px);padding:16px 18px;border-radius:14px;background:var(--navy);color:#d5e4fa;text-align:left;font-size:14px;font-weight:400;line-height:1.45;box-shadow:0 14px 36px #050f2b59;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s}
 .tip strong{display:block;color:#fff;font-size:16px;font-weight:600}.tip em{display:block;font-style:normal;color:#8fd0fb}.tip p{margin:2px 0 8px}.tip small{display:block;margin-top:10px;font-size:13px;color:#ffb685}
 @media(hover:hover){#people a:hover .tip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0)}}#people a:focus-visible .tip{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0)}
+/* Principal investigator's short bio */
+.bio{max-width:66ch}#member .bio+.bio,#pi-card .bio+.bio{margin-top:10px}#pi-card .bio{margin-top:14px}

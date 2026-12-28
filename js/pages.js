@@ -41,7 +41,7 @@
   /* Lab */
   if ($("groups")) {
     const pi = MEMBERS.pi[0];
-    $("pi-card").innerHTML = `<img src="images/members/${esc(pi.photo)}" alt="${esc(pi.name)}" width="440" height="440"><div><h2><button type="button">${esc(pi.name)}</button></h2><p class="role">${esc(pi.role)}, ${esc(pi.degree)}</p><p>Department of CSE, University of Barishal</p>${pi.about.map(t => `<p>${esc(t)}</p>`).join("")}<div class="btns">${reach(pi)}${links(pi, true)}</div></div>`;
+    $("pi-card").innerHTML = `<img src="images/members/${esc(pi.photo)}" alt="${esc(pi.name)}" width="440" height="440"><div><h2><button type="button">${esc(pi.name)}</button></h2><p class="role">${esc(pi.role)}, ${esc(pi.degree)}</p><p>Department of CSE, University of Barishal</p>${pi.about.map(t => `<p class="bio">${esc(t)}</p>`).join("")}<div class="btns">${reach(pi)}${links(pi, true)}</div></div>`;
     $("groups").innerHTML = GROUPS.filter(([k]) => MEMBERS[k].length).map(([k, title, sub]) => `<section id="${k}"><div class="head"><div><h2>${title}</h2><p>${sub}</p></div><span class="n">${MEMBERS[k].length} ${MEMBERS[k].length === 1 ? "person" : "people"}</span></div><div class="cards">${
       all.map((m, i) => m.group !== k ? "" : `<article class="card" data-i="${i}">${face(m)}<div><h3><button type="button" data-open="${i}">${esc(m.name)}</button></h3>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p></div>${list(m.about)}<div class="icons">${links(m)}</div></article>`).join("")}</div></section>`).join("");
 
@@ -65,7 +65,7 @@
     const box = $("member"); let at = 0;
     const visible = () => [piAt, ...[...document.querySelectorAll("#groups .card")].filter(c => !c.hidden && !c.parentNode.parentNode.hidden).map(c => +c.dataset.i)];
     const open = i => { at = i; const m = all[i];
-      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${list(m.about)}${m.achievements ? `<h3>Achievements</h3>${list(m.achievements)}` : ""}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
+      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${m.group === "pi" ? m.about.map(t => `<p class="bio">${esc(t)}</p>`).join("") : list(m.about)}${m.achievements ? `<h3>Achievements</h3>${list(m.achievements)}` : ""}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
       if (!box.open) box.showModal(); };
     const step = d => { const v = visible(); open(v[(v.indexOf(at) + d + v.length) % v.length]); };
     $("groups").addEventListener("click", e => { if (e.target.closest("a")) return; const c = e.target.closest(".card"); if (c) open(+c.dataset.i); });

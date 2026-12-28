@@ -10,7 +10,8 @@ const MEMBERS = {
   pi: [
     { name: "Md Mahbub E Noor", photo: "noor.jpg", role: "Assistant Professor", degree: "PhD (ongoing)",
       email: "mmenoor@bu.ac.bd", phone: "01718916201", /* remove the phone part to hide your number */
-      about: ["Principal investigator of the CogBioAV Lab."],
+      about: ["I am an Assistant Professor of Computer Science and Engineering at the University of Barishal and the principal investigator of the CogBioAV Lab. My students and I use AI to make speech clearer, detect fake voices, and support healthcare, with a special interest in the Bengali language.",
+              "If you are curious and ready to learn step by step, you are welcome to join us."],
       links: { website: "https://bu.ac.bd/department/CSE/profile/MHBCSE", scholar: "https://scholar.google.com/citations?user=m1-ncl4AAAAJ&hl=en",
                researchgate: "https://www.researchgate.net/profile/Md-Mahbub-E-Noor", linkedin: "https://www.linkedin.com/in/md-mahbub-e-noor/" } },
   ],
