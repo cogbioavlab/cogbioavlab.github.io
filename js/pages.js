@@ -19,10 +19,16 @@
   const piAt = all.push({ ...MEMBERS.pi[0], group: "pi", label: "Principal Investigator" }) - 1;
   const reach = m => (m.email ? `<a class="btn" href="mailto:${esc(m.email)}">${icon("envelope")}${esc(m.email)}</a>` : "") + (m.phone ? `<a href="tel:${esc(m.phone)}">${icon("phone")}${esc(m.phone)}</a>` : "");
 
+  const slug = t => "topic-" + t.toLowerCase().replace(/[^a-z]+/g, "-");
+  const person = n => "person-" + n.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
+  const inArea = x => all.filter(m => (m.topics || []).some(t => x.topics.includes(t))).length;
+
   /* Home */
+  if ($("explore")) $("explore").innerHTML = EXPLORE.map(x => { const n = inArea(x);
+    return `<article>${icon(x.icon)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${n ? `<a href="members.html#${slug(x.title)}">${n} ${n === 1 ? "person" : "people"} in this area ${icon("arrow-right")}</a>` : `<span>Open topic</span>`}</article>`; }).join("");
   if ($("people")) {
     const now = MEMBERS.current;
-    $("people").innerHTML = now.map(m => `<a href="members.html#current" title="${esc(m.name)}">${face(m)}<span>${esc(m.name)}</span></a>`).join("");
+    $("people").innerHTML = now.map(m => `<a href="members.html#${person(m.name)}" title="${esc(m.name)}">${face(m)}<span>${esc(m.name)}</span></a>`).join("");
     $("count").textContent = `${now.length} current members, ${MEMBERS.alumni.length} alumni and ${MEMBERS.collaborators.length} collaborators`;
     $("recent").innerHTML = PUBLICATIONS.slice(0, 4).map((p, i) => pub(p, i)).join("");
   }
@@ -35,17 +41,21 @@
       all.map((m, i) => m.group !== k ? "" : `<article class="card" data-i="${i}">${face(m)}<div><h3><button type="button" data-open="${i}">${esc(m.name)}</button></h3>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p></div>${list(m.about)}<div class="icons">${links(m)}</div></article>`).join("")}</div></section>`).join("");
 
     const topics = [...new Set(all.flatMap(m => m.topics || []))];
-    let topic = "";
+    let topic = [];
     $("topics").innerHTML = ["", ...topics].map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${!t}">${esc(t || "Everyone")}</button>`).join("");
     const show = () => {
       const q = $("find").value.trim().toLowerCase(); let total = 0;
       document.querySelectorAll("#groups section").forEach(s => { let n = 0;
-        s.querySelectorAll(".card").forEach(c => { const m = all[c.dataset.i]; const ok = (!topic || (m.topics || []).includes(topic)) && [m.name, m.role, m.degree, ...m.about].join(" ").toLowerCase().includes(q); c.hidden = !ok; n += ok; });
+        s.querySelectorAll(".card").forEach(c => { const m = all[c.dataset.i]; const ok = (!topic.length || (m.topics || []).some(t => topic.includes(t))) && [m.name, m.role, m.degree, ...m.about].join(" ").toLowerCase().includes(q); c.hidden = !ok; n += ok; });
         s.hidden = !n; total += n; s.querySelector(".n").textContent = `${n} ${n === 1 ? "person" : "people"}`; });
       $("none").hidden = total > 0;
     };
     $("find").addEventListener("input", show);
-    $("topics").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; topic = b.dataset.t; $("topics").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); show(); });
+    $("topics").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pick(b.dataset.t ? [b.dataset.t] : []); });
+    const pick = list => { topic = list; $("topics").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", list.length ? list.includes(x.dataset.t) : !x.dataset.t)); show(); };
+    /* A link such as members.html#topic-deepfake-detection opens the page with that area selected. */
+    const area = () => { const x = EXPLORE.find(e => "#" + slug(e.title) === location.hash); if (x) { $("find").value = ""; pick(x.topics); $("find").closest("section").scrollIntoView(); } };
+    addEventListener("hashchange", () => setTimeout(arrive));
 
     const box = $("member"); let at = 0;
     const visible = () => [piAt, ...[...document.querySelectorAll("#groups .card")].filter(c => !c.hidden && !c.parentNode.parentNode.hidden).map(c => +c.dataset.i)];
@@ -58,6 +68,15 @@
     box.addEventListener("click", e => { if (e.target === box || e.target.closest("[data-close]")) box.close(); else if (e.target.closest("[data-prev]")) step(-1); else if (e.target.closest("[data-next]")) step(1); });
     box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    /* A link such as members.html#person-md-ahad goes to that person's card and opens their box. */
+    const arrive = () => { area();
+      const i = all.findIndex(m => "#" + person(m.name) === location.hash); if (i < 0) return;
+      $("find").value = ""; pick([]);
+      const c = document.querySelector(`#groups .card[data-i="${i}"]`);
+      if (c) { c.scrollIntoView({ block: "center", behavior: "instant" }); c.classList.add("found"); c.querySelector("button").focus({ preventScroll: true });
+        box.addEventListener("close", () => setTimeout(() => c.classList.remove("found"), 2500), { once: true }); }
+      open(i); };
+    arrive();
   }
 
   /* Publications */

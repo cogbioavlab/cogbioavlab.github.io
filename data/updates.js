@@ -3,6 +3,20 @@ const NEWS = [
   // { date: "2027-01-15", title: "Paper accepted at ...", text: "One or two sentences.", link: "https://..." },
 ];
 
+/* WHAT STUDENTS CAN EXPLORE, shown on the home page. To remove a topic you can't supervise, delete its line.
+   topics: must match "topics" in members.js. The number of people is counted from there;
+   with topics: [] the card says "Open topic". */
+const EXPLORE = [
+  { title: "Speech enhancement", icon: "wave-square", topics: ["Speech enhancement"], text: "Remove noise for clearer calls, hearing aids and speech recognition." },
+  { title: "Deepfake detection", icon: "user-secret", topics: ["Deepfake audio"], text: "Catch fake voices used in scams and false news." },
+  { title: "Healthcare AI", icon: "heart-pulse", topics: ["Healthcare AI"], text: "Study speech, facial expressions, cough and heart sounds to support early diagnosis." },
+  { title: "Assistive technology", icon: "ear-listen", topics: ["Dysarthric speech"], text: "Help people with speech or hearing difficulties communicate." },
+  { title: "Audio-visual AI", icon: "eye", topics: ["Audio-visual speech", "Audio events"], text: "Read lips, recognise emotion and detect danger from sound and video." },
+  { title: "Bengali speech recognition", icon: "microphone-lines", topics: [], text: "Turn Bengali speech into text, even in noisy places." },
+  { title: "Audio security", icon: "shield-halved", topics: [], text: "Find weaknesses in voice systems and defend them against attacks." },
+  { title: "Audio forensics", icon: "magnifying-glass", topics: [], text: "Make unclear recordings easier to hear and check if they are genuine, to support investigations." },
+];
+
 const RESOURCES = [
   { title: "Bengali Speech Enhancement Dataset", label: "Dataset, Kaggle",
     text: "15,000 pairs of noisy and reference Bengali speech recordings for training and testing speech enhancement models. Built from a subset of the OpenSLR 53 Bengali corpus.",
