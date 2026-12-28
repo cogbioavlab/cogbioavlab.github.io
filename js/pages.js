@@ -18,7 +18,7 @@
   const tag = t => `<span class="tag ${t}">${PUB_TYPES.find(x => x[0] === t)?.[3] || "Paper"}</span>`;
   const pub = (p, i, copy) => `<article class="pub"><div><h3>${p.link ? `<a href="${esc(p.link)}" ${ext}>${esc(p.title)}</a>` : esc(p.title)}</h3><p>${authors(p.authors)}</p><p class="venue">${p.conference ? "Journal: " : ""}${esc(p.venue)}</p>${p.conference ? `<p class="venue">First presented at: ${esc(p.conference)}</p>` : ""}</div>
     <div class="side"><span class="tags">${p.conference ? tag("conference") : ""}${tag(p.type)}</span>${copy ? `<button type="button" data-copy="${i}">${icon("copy")}<span>Copy citation</span></button>` : ""}</div></article>`;
-  const empty = (t, s) => `<div class="empty"><img src="images/logo.png?v=20261228o" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
+  const empty = (t, s) => `<div class="empty"><img src="images/logo.png?v=20261228p" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
   const all = GROUPS.flatMap(([k, , , label]) => MEMBERS[k].map(m => ({ ...m, group: k, label })));
   const piAt = all.push({ ...MEMBERS.pi[0], group: "pi", label: "Principal Investigator" }) - 1;
   const reach = m => (m.email ? `<a class="btn" href="mailto:${esc(m.email)}">${icon("envelope")}${esc(m.email)}</a>` : "") + (m.phone ? `<a href="tel:${esc(m.phone)}">${icon("phone")}${esc(m.phone)}</a>` : "");
@@ -46,7 +46,9 @@
   if ($("groups")) {
     const pi = MEMBERS.pi[0];
     $("pi-card").innerHTML = `<img src="images/members/${esc(pi.photo)}" alt="${esc(pi.name)}" width="440" height="440"><div><h2><button type="button">${esc(pi.name)}</button></h2><p class="role">${esc(pi.role)}, ${esc(pi.degree)}</p><p>Department of CSE, University of Barishal</p>${pi.about.map(t => `<p class="bio">${esc(t)}</p>`).join("")}<div class="btns">${reach(pi)}${links(pi, true)}</div></div>`;
-    const card = (m, i) => `<article class="card" data-i="${i}">${face(m)}<div><h3><button type="button" data-open="${i}">${esc(m.name)}</button></h3>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p></div>${list(m.about)}<div class="icons">${links(m)}</div></article>`;
+    /* The session heading already gives a current student's latest degree, so the card shows only earlier ones. */
+    const shown = m => m.group === "current" && session(m).year ? m.degree.split(", ").slice(0, -1).join(", ") : m.degree;
+    const card = (m, i) => `<article class="card" data-i="${i}">${face(m)}<div><h3><button type="button" data-open="${i}">${esc(m.name)}</button></h3>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}${shown(m) ? `<p>${esc(shown(m))}</p>` : ""}</div>${list(m.about)}<div class="icons">${links(m)}</div></article>`;
     const cards = list => `<div class="cards">${list.map(m => card(m, all.indexOf(m))).join("")}</div>`;
     const blocks = k => { const people = all.filter(m => m.group === k); if (k !== "current") return cards(people);
       return [...new Set(people.map(rank))].map(x => { const them = people.filter(m => rank(m) === x), s = session(them[0]);
