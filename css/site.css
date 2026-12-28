@@ -32,7 +32,7 @@ nav{background:#fff;box-shadow:0 2px 14px #0a1d4a1f}
 /* Page headers */
 .hero{background:var(--night);color:#fff;text-align:center;position:relative;padding:92px 0 0!important;overflow:hidden}
 .hero h1{font-size:clamp(42px,7vw,76px);font-weight:700;letter-spacing:-.02em}.hero p{font-size:clamp(17px,2vw,21px);color:#d5e4fa;margin:10px auto 0;max-width:34em}
-.hero .btns{justify-content:center;margin:26px 0 8px}.wave{display:block;width:100%;height:clamp(120px,17vw,220px)}.curve{display:block;width:100%;height:clamp(24px,4vw,60px);margin:-1px 0 -2px;position:relative}
+.hero .btns{justify-content:center;margin:26px 0 8px}.wave{display:block;position:relative;left:50%;width:max(100%,900px);max-width:none;transform:translateX(-50%);height:clamp(120px,17vw,220px)}.wave path{fill:none;stroke-width:1.1px;vector-effect:non-scaling-stroke}.curve{display:block;width:100%;height:clamp(24px,4vw,60px);margin:-1px 0 -2px;position:relative}
 .small{padding:78px 0 0!important}.small h1{font-size:clamp(32px,4.4vw,48px)}.small .curve{margin-top:26px}.hero+section{position:relative;background:#fff;margin-top:-1px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}.btn,.btns a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;overflow-wrap:anywhere}
 .btns a:hover{border-color:var(--blue);color:var(--blue)}.btns a.btn{background:var(--blue);border-color:var(--blue);color:#fff}.btns a.btn:hover{background:var(--navy)}.hero .btns a:not(.btn){background:none;color:#fff;border-color:#7f9cd1}
