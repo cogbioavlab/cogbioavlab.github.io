@@ -19,16 +19,21 @@
   const piAt = all.push({ ...MEMBERS.pi[0], group: "pi", label: "Principal Investigator" }) - 1;
   const reach = m => (m.email ? `<a class="btn" href="mailto:${esc(m.email)}">${icon("envelope")}${esc(m.email)}</a>` : "") + (m.phone ? `<a href="tel:${esc(m.phone)}">${icon("phone")}${esc(m.phone)}</a>` : "");
 
-  const slug = t => "topic-" + t.toLowerCase().replace(/[^a-z]+/g, "-");
+  const slug = (t, kind = "topic") => kind + "-" + t.toLowerCase().replace(/[^a-z]+/g, "-");
+  const papersOn = title => PUBLICATIONS.filter(p => (p.areas || []).includes(title));
   const person = n => "person-" + n.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
   const inArea = x => all.filter(m => (m.topics || []).some(t => x.topics.includes(t))).length;
 
   /* Home */
-  if ($("explore")) $("explore").innerHTML = EXPLORE.map(x => { const n = inArea(x);
-    return `<article>${icon(x.icon)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${n ? `<a href="members.html#${slug(x.title)}">${n} ${n === 1 ? "person" : "people"} in this area ${icon("arrow-right")}</a>` : `<span>Open topic</span>`}</article>`; }).join("");
+  if ($("explore")) $("explore").innerHTML = EXPLORE.map(x => { const n = inArea(x), k = papersOn(x.title).length;
+    return `<article>${icon(x.icon)}<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><div class="more-on">${k ? `<a href="publications.html#${slug(x.title, "area")}">${k} published ${k === 1 ? "paper" : "papers"} ${icon("arrow-right")}</a>` : ""}${n ? `<a href="members.html#${slug(x.title)}">${n} ${n === 1 ? "person" : "people"} in this area ${icon("arrow-right")}</a>` : `<span>Open topic for students</span>`}</div></article>`; }).join("");
   if ($("people")) {
     const now = MEMBERS.current;
-    $("people").innerHTML = now.map(m => `<a href="members.html#${person(m.name)}" title="${esc(m.name)}">${face(m)}<span>${esc(m.name)}</span></a>`).join("");
+    $("people").innerHTML = now.map(m => `<a href="members.html#${person(m.name)}" data-name="${esc(m.name)}">${face(m)}<span>${esc(m.name)}</span><div class="tip"><strong>${esc(m.name)}</strong>${m.role ? `<em>${esc(m.role)}</em>` : ""}<p>${esc(m.degree)}</p>${list(m.about)}<small>Click to open full profile</small></div></a>`).join("");
+    /* Keeps the info card inside the screen for people near the edges. */
+    const fit = e => { const a = e.target.closest("#people a"); if (!a) return; const t = a.querySelector(".tip"), r = a.getBoundingClientRect(), mid = r.left + r.width / 2, half = 135;
+      t.style.setProperty("--dx", Math.max(half + 10 - mid, Math.min(0, document.documentElement.clientWidth - half - 10 - mid)) + "px"); };
+    $("people").addEventListener("pointerover", fit); $("people").addEventListener("focusin", fit);
     $("count").textContent = `${now.length} current members, ${MEMBERS.alumni.length} alumni and ${MEMBERS.collaborators.length} collaborators`;
     $("recent").innerHTML = PUBLICATIONS.slice(0, 4).map((p, i) => pub(p, i)).join("");
   }
@@ -81,15 +86,15 @@
 
   /* Publications */
   if ($("pubs")) {
-    let type = PUB_TYPES.find(t => !t[0]);
+    let type = PUB_TYPES.find(t => !t[0]), area = null;
     $("ptypes").innerHTML = [type, ...PUB_TYPES.filter(t => t !== type && (LAB.showEmptyPages || PUBLICATIONS.some(p => isType(p, t[0]))))].map(t => `<a href="#${t[1]}">${t[0] ? t[2] : "All"} (${PUBLICATIONS.filter(p => isType(p, t[0])).length})</a>`).join("");
     const show = () => {
       const q = $("pfind").value.trim().toLowerCase();
-      const hit = PUBLICATIONS.map((p, i) => [p, i]).filter(([p]) => isType(p, type[0]) && (plain(p) + " " + (p.conference || "")).toLowerCase().includes(q));
-      $("ptypes").querySelectorAll("a").forEach(a => a.hash === "#" + type[1] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-      $("pubs").innerHTML = [...new Set(hit.map(([p]) => p.year))].map(y => `<section class="year"><h2>${y}</h2><div>${hit.filter(([p]) => p.year === y).map(([p, i]) => pub(p, i, true)).join("")}</div></section>`).join("") || `<p class="none">${q ? "Nothing matches that search." : "Nothing listed here yet."}</p>`;
+      const hit = PUBLICATIONS.map((p, i) => [p, i]).filter(([p]) => isType(p, type[0]) && (!area || (p.areas || []).includes(area.title)) && (plain(p) + " " + (p.conference || "")).toLowerCase().includes(q));
+      $("ptypes").querySelectorAll("a").forEach(a => !area && a.hash === "#" + type[1] ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+      $("pubs").innerHTML = (area ? `<p class="area">Papers on <strong>${esc(area.title)}</strong> <a href="#all">Show all papers</a></p>` : "") + ([...new Set(hit.map(([p]) => p.year))].map(y => `<section class="year"><h2>${y}</h2><div>${hit.filter(([p]) => p.year === y).map(([p, i]) => pub(p, i, true)).join("")}</div></section>`).join("") || `<p class="none">${q ? "Nothing matches that search." : "Nothing listed here yet."}</p>`);
     };
-    const route = () => { const h = location.hash.slice(1); type = PUB_TYPES.find(t => t[1] === h) || PUB_TYPES.find(t => !t[0]); show(); };
+    const route = () => { const h = location.hash.slice(1); area = EXPLORE.find(x => slug(x.title, "area") === h) || null; type = PUB_TYPES.find(t => t[1] === h) || PUB_TYPES.find(t => !t[0]); show(); };
     $("pfind").addEventListener("input", show);
     addEventListener("hashchange", route);
     $("pubs").addEventListener("click", async e => { const b = e.target.closest("[data-copy]"); if (!b) return; const s = b.querySelector("span");

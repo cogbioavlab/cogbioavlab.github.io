@@ -1,5 +1,7 @@
 /* PUBLICATIONS, newest first. Copy a block to add a paper.
    type: "article", "book", "chapter", "conference", "monograph" or "workshop".  Put *stars* around the lab author's name to make it bold.
+   areas: topics on the home page ("What you can explore") that the paper belongs to; one paper can have several.
+          The names must match the titles under EXPLORE in updates.js.
    conference: use this on a journal article that was first presented at a conference. It then appears
    under both Articles and Conferences, but is counted once in the total. */
 const PUB_TYPES = [ /* type, address, menu label, label on each paper */
@@ -14,10 +16,12 @@ const PUB_TYPES = [ /* type, address, menu label, label on each paper */
 
 const PUBLICATIONS = [
   { year: 2025, type: "conference",
+    areas: ["Healthcare AI"],
     title: "Multi-Tier Ensemble Architecture for Cardiovascular Risk Assessment: A Hybrid Fuzzy-Deep Learning Approach",
     authors: "Rahat Hossain Faisal, Md. Rahat, Khondoker Razinul Karim, *Md Mahbub E Noor*, Md Solayman, Md Anis Molla",
     venue: "28th International Conference on Computer and Information Technology (ICCIT 2025), 4172–4177", link: "https://doi.org/10.1109/iccit68739.2025.11491364" },
   { year: 2025, type: "conference",
+    areas: ["Healthcare AI"],
     title: "Improved Ensemble Learning with Domain-Specific SMOTE Variants and Hybrid P-TabNet-GNN: A Multi-Dataset Validation Framework for Predicting Cardiovascular Disease",
     authors: "Rahat Hossain Faisal, Md. Minhaj Ul Islam, Md. Rahat, Khondoker Razinul Karim, *Md Mahbub E Noor*, Md Zahid Akon",
     venue: "28th International Conference on Computer and Information Technology (ICCIT 2025), 807–812", link: "https://doi.org/10.1109/iccit68739.2025.11491824" },
@@ -26,22 +30,27 @@ const PUBLICATIONS = [
     authors: "Khondoker Razinul Karim, Md. Rahat, *Md Mahbub E Noor*, Rahat Hossain Faisal",
     venue: "28th International Conference on Computer and Information Technology (ICCIT 2025), 509–514", link: "https://doi.org/10.1109/iccit68739.2025.11490407" },
   { year: 2025, type: "conference",
+    areas: ["Healthcare AI"],
     title: "The Fragility of Heuristic Patient Similarity: A Cross-Dataset Analysis of Graph-Based Feature Engineering",
     authors: "Md. Rahat, Rahat Hossain Faisal, *Md Mahbub E Noor*, Khondoker Razinul Karim, Md Anis Molla, Md Solayman",
     venue: "28th International Conference on Computer and Information Technology (ICCIT 2025), 5871–5876", link: "https://doi.org/10.1109/iccit68739.2025.11491422" },
   { year: 2024, type: "article",
+    areas: ["Healthcare AI"],
     title: "Enhancing Accuracy of Diabetic Retinopathy Detection Using a Hybrid Approach with the Fusion of Inceptionv3 and a Stacking Ensemble Learner",
     authors: "Intifa Aman Taifa, Tania Islam, Md Aminul Islam, *Md Mahbub E Noor*, Tazizur Rahman",
     venue: "Jagannath University Journal of Science, 11(1), 135–156", link: "https://doi.org/10.3329/jnujsci.v11i1.76699" },
   { year: 2024, type: "article",
+    areas: ["Healthcare AI"],
     title: "Enhancing Autism Spectrum Disorder Diagnosis in Bangladeshi Children through Deep Learning Models and Facial Expression Analysis",
     authors: "Shazia Ahmed, Md Solayman, Tania Islam, Rahat Hossain Faisal, Md. Rashid Al Asif, *Md Mahbub E Noor*, Tazizur Rahman",
     venue: "Barishal University Journal of Science and Engineering", link: "https://www.researchgate.net/publication/388717294_Enhancing_Autism_Spectrum_Disorder_Diagnosis_in_Bangladeshi_Children_through_Deep_Learning_Models_and_Facial_Expression_Analysis" },
   { year: 2024, type: "article",
+    areas: ["Healthcare AI"],
     title: "A Comparative Study of Early Autism Spectrum Disorder Detection Using Deep Learning Based Models",
     authors: "Nawshin Haque, Md Erfan, Tania Islam, *Md Mahbub E Noor*, Rahat Hossain Faisal, Tazizur Rahman",
     venue: "Barishal University Journal of Science and Engineering, 9, 78–92", link: "https://www.researchgate.net/publication/385813724_A_comparative_study_of_early_autism_spectrum_disorder_detection_using_deep_learning_based_models" },
   { year: 2021, type: "conference",
+    areas: ["Speech enhancement", "Bengali speech recognition"],
     title: "Investigation of a Single-Channel Frequency-Domain Speech Enhancement Network to Improve End-to-End Bengali Automatic Speech Recognition Under Unseen Noisy Conditions",
     authors: "*Md Mahbub E Noor*, Yen-Ju Lu, Syu-Siang Wang, Supratip Ghose, Chia-Yu Chang, Ryandhimas E. Zezario, Shafique Ahmed, Wei-Ho Chung, Yu Tsao, Hsin-Min Wang",
     venue: "O-COCOSDA 2021, Singapore, 7–12", link: "https://www.iis.sinica.edu.tw/papers/whm/24306-F.pdf" },
