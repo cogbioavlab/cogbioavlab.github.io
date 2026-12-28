@@ -2,6 +2,7 @@
    photo:  file name inside images/members/ (leave it out to show the first letter instead)
    role:   job title, if any
    email, phone: optional, shown in the person's box to everyone who visits
+   interests: research interests, shown in the person's box (optional)
    achievements: awards and contests, shown in the person's box (optional)
    links:  website, scholar, researchgate, orcid, linkedin, github  (all optional)
    topics: used by the filter buttons on the Lab page
@@ -25,8 +26,10 @@ const MEMBERS = {
       links: { website: "https://portfoliominisowad.netlify.app/", linkedin: "https://www.linkedin.com/in/md-mahruf-alam-sowad-397aaa309/", github: "https://github.com/miniSOWAD" } },
     { name: "Baishakhi Bir", degree: "BSc (session 2020-21)",
       about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
-    { name: "Shantanu Mandal", degree: "BSc (session 2020-21)",
-      about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
+    { name: "Shantanu Mandal", photo: "shantanu.jpg", degree: "BSc (session 2020-21)",
+      about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"],
+      interests: ["Machine Learning", "Deep Learning", "Audio Detection", "Image Processing"],
+      links: { website: "https://shantanu-mandal-cse.netlify.app", researchgate: "https://www.researchgate.net/profile/Shantanu-Mandal-7", orcid: "https://orcid.org/0009-0003-8217-1101", linkedin: "https://www.linkedin.com/in/shantanu-mandal-11916a459" } },
     { name: "Md. Ahad", photo: "ahad.jpg", degree: "BSc (session 2020-21)",
       about: ["Speech enhancement using ML/DL"], topics: ["Speech enhancement"],
       achievements: ["ICPC Dhaka regionalist (2024, 2025, 2026)", "NCPC finalist"],

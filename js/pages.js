@@ -14,7 +14,7 @@
   const tag = t => `<span class="tag ${t}">${PUB_TYPES.find(x => x[0] === t)?.[3] || "Paper"}</span>`;
   const pub = (p, i, copy) => `<article class="pub"><div><h3>${p.link ? `<a href="${esc(p.link)}" ${ext}>${esc(p.title)}</a>` : esc(p.title)}</h3><p>${authors(p.authors)}</p><p class="venue">${p.conference ? "Journal: " : ""}${esc(p.venue)}</p>${p.conference ? `<p class="venue">First presented at: ${esc(p.conference)}</p>` : ""}</div>
     <div class="side"><span class="tags">${p.conference ? tag("conference") : ""}${tag(p.type)}</span>${copy ? `<button type="button" data-copy="${i}">${icon("copy")}<span>Copy citation</span></button>` : ""}</div></article>`;
-  const empty = (t, s) => `<div class="empty"><img src="images/logo.png?v=20261228j" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
+  const empty = (t, s) => `<div class="empty"><img src="images/logo.png?v=20261228l" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
   const all = GROUPS.flatMap(([k, , , label]) => MEMBERS[k].map(m => ({ ...m, group: k, label })));
   const piAt = all.push({ ...MEMBERS.pi[0], group: "pi", label: "Principal Investigator" }) - 1;
   const reach = m => (m.email ? `<a class="btn" href="mailto:${esc(m.email)}">${icon("envelope")}${esc(m.email)}</a>` : "") + (m.phone ? `<a href="tel:${esc(m.phone)}">${icon("phone")}${esc(m.phone)}</a>` : "");
@@ -51,7 +51,7 @@
     const show = () => {
       const q = $("find").value.trim().toLowerCase(); let total = 0;
       document.querySelectorAll("#groups section").forEach(s => { let n = 0;
-        s.querySelectorAll(".card").forEach(c => { const m = all[c.dataset.i]; const ok = (!topic.length || (m.topics || []).some(t => topic.includes(t))) && [m.name, m.role, m.degree, ...m.about].join(" ").toLowerCase().includes(q); c.hidden = !ok; n += ok; });
+        s.querySelectorAll(".card").forEach(c => { const m = all[c.dataset.i]; const ok = (!topic.length || (m.topics || []).some(t => topic.includes(t))) && [m.name, m.role, m.degree, ...m.about, ...(m.interests || [])].join(" ").toLowerCase().includes(q); c.hidden = !ok; n += ok; });
         s.hidden = !n; total += n; s.querySelector(".n").textContent = `${n} ${n === 1 ? "person" : "people"}`; });
       $("none").hidden = total > 0;
     };
@@ -65,7 +65,7 @@
     const box = $("member"); let at = 0;
     const visible = () => [piAt, ...[...document.querySelectorAll("#groups .card")].filter(c => !c.hidden && !c.parentNode.parentNode.hidden).map(c => +c.dataset.i)];
     const open = i => { at = i; const m = all[i];
-      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${m.group === "pi" ? m.about.map(t => `<p class="bio">${esc(t)}</p>`).join("") : list(m.about)}${m.achievements ? `<h3>Achievements</h3>${list(m.achievements)}` : ""}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
+      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${m.group === "pi" ? m.about.map(t => `<p class="bio">${esc(t)}</p>`).join("") : list(m.about)}${m.interests ? `<h3>Research interests</h3>${list(m.interests)}` : ""}${m.achievements ? `<h3>Achievements</h3>${list(m.achievements)}` : ""}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
       if (!box.open) box.showModal(); };
     const step = d => { const v = visible(); open(v[(v.indexOf(at) + d + v.length) % v.length]); };
     $("groups").addEventListener("click", e => { if (e.target.closest("a")) return; const c = e.target.closest(".card"); if (c) open(+c.dataset.i); });
