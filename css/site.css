@@ -137,3 +137,5 @@ html{scroll-padding-top:90px}.top{top:-46px}
 .card{padding:18px 20px;gap:8px 16px;grid-template-rows:auto}.card .face{width:68px;height:68px;font-size:25px;grid-row:1/span 3;align-self:start}.card>div:nth-child(2){align-self:start;padding-top:2px}.card .about,.card .icons{grid-column:2}.card .about{font-size:14.5px;line-height:1.5;padding-left:17px}
 @media(hover:hover) and (pointer:fine){.card .icons a{width:36px;height:36px;font-size:14px}}
 .papers li+li{margin-top:8px}.papers a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.papers small{display:block;font-size:14px;color:var(--soft)}
+/* A thin ring, so photos with a white background keep their edge on white cards */
+.card img,#member-body img,#people img{outline:1px solid #c9d5e8;outline-offset:-1px}
