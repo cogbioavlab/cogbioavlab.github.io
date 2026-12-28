@@ -1,7 +1,7 @@
 /* Fills each page from the lists in the data folder. */
 {
   const $ = id => document.getElementById(id);
-  const LINKS = { website: ["globe", "Website"], scholar: ["graduation-cap", "Google Scholar"], researchgate: ["researchgate", "ResearchGate"], linkedin: ["linkedin-in", "LinkedIn"], github: ["github", "GitHub"] };
+  const LINKS = { website: ["globe", "Website"], scholar: ["graduation-cap", "Google Scholar"], researchgate: ["researchgate", "ResearchGate"], orcid: ["orcid", "ORCID"], linkedin: ["linkedin-in", "LinkedIn"], github: ["github", "GitHub"] };
   const links = (m, text) => Object.entries(LINKS).filter(([k]) => m.links?.[k]).map(([k, [ic, label]]) =>
     `<a href="${esc(m.links[k])}" ${ext}${text ? "" : ` aria-label="${label}: ${esc(m.name)}" title="${label}"`}>${icon(ic)}${text ? label : ""}</a>`).join("");
   const letter = n => n.replace(/^(Md\.?|Mosa\.)\s+/, "")[0];
@@ -50,7 +50,7 @@
     const box = $("member"); let at = 0;
     const visible = () => [piAt, ...[...document.querySelectorAll("#groups .card")].filter(c => !c.hidden && !c.parentNode.parentNode.hidden).map(c => +c.dataset.i)];
     const open = i => { at = i; const m = all[i];
-      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${list(m.about)}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
+      $("member-body").innerHTML = `<div class="who">${face(m)}<div><h2 id="member-name">${esc(m.name)}</h2>${m.role ? `<p class="role">${esc(m.role)}</p>` : ""}<p>${esc(m.degree)}</p><p>Department of CSE, University of Barishal</p><span class="tag">${m.label}</span>${["pi", "current"].includes(m.group) ? ` <span class="tag live">Active</span>` : ""}</div></div>${m.email || m.phone ? `<div class="btns reach">${reach(m)}</div>` : ""}<h3>${{ pi: "About", alumni: "Project" }[m.group] || "Research and work"}</h3>${list(m.about)}${m.achievements ? `<h3>Achievements</h3>${list(m.achievements)}` : ""}${m.links ? `<h3>Profiles</h3><div class="btns">${links(m, true)}</div>` : ""}`;
       if (!box.open) box.showModal(); };
     const step = d => { const v = visible(); open(v[(v.indexOf(at) + d + v.length) % v.length]); };
     $("groups").addEventListener("click", e => { if (e.target.closest("a")) return; const c = e.target.closest(".card"); if (c) open(+c.dataset.i); });

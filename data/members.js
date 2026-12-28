@@ -2,7 +2,8 @@
    photo:  file name inside images/members/ (leave it out to show the first letter instead)
    role:   job title, if any
    email, phone: optional, shown in the person's box to everyone who visits
-   links:  website, scholar, researchgate, linkedin, github  (all optional)
+   achievements: awards and contests, shown in the person's box (optional)
+   links:  website, scholar, researchgate, orcid, linkedin, github  (all optional)
    topics: used by the filter buttons on the Lab page
    To move someone to Alumni, cut the block and paste it under "alumni". */
 const MEMBERS = {
@@ -25,8 +26,10 @@ const MEMBERS = {
       about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
     { name: "Shantanu Mandal", degree: "BSc (session 2020-21)",
       about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
-    { name: "Md. Ahad", degree: "BSc (session 2020-21)",
-      about: ["Speech enhancement using ML/DL"], topics: ["Speech enhancement"] },
+    { name: "Md. Ahad", photo: "ahad.jpg", degree: "BSc (session 2020-21)",
+      about: ["Speech enhancement using ML/DL"], topics: ["Speech enhancement"],
+      achievements: ["ICPC Dhaka regionalist (2024, 2025, 2026)", "NCPC finalist"],
+      links: { website: "https://mdahad.netlify.app/", researchgate: "https://www.researchgate.net/profile/Md-Ahad-16", orcid: "https://orcid.org/0009-0008-7814-9792", linkedin: "https://www.linkedin.com/in/ahad041/" } },
     { name: "Mosa. Tahira Akteri Anee", degree: "BSc (session 2020-21)",
       about: ["Deepfake audio detection using ML/DL"], topics: ["Deepfake audio"] },
     { name: "Md. Shariful Islam", degree: "BSc (session 2020-21)",
