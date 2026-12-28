@@ -80,6 +80,10 @@ const MEMBERS = {
       about: ["Predicting mental health conditions", "Deepfake audio detection using ML/DL"], topics: ["Deepfake audio", "Healthcare AI"] },
     { name: "Md. Tariqul Islam", photo: "tariqul.jpg", degree: "BSc (session 2018-19), MSc (session 2022-23)",
       about: ["Autism spectrum detection using multi-modal features", "Speech enhancement using ML/DL"], topics: ["Speech enhancement", "Healthcare AI"] },
+    { name: "Md Moniruzzaman", photo: "moniruzzaman.jpg", degree: "MSc (session 2022-23)",
+      about: ["Deepfake Bengali speech detection"], topics: ["Deepfake audio"],
+      interests: ["Speech enhancement", "Bengali speech recognition"],
+      links: { linkedin: "https://www.linkedin.com/in/mdmoniruzzamanbu", github: "https://github.com/zamanmonirbu" } },
   ],
 
   /* This group appears on the page and in the menu as soon as someone is added. */
