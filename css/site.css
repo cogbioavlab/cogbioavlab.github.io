@@ -129,3 +129,6 @@ html{scroll-padding-top:90px}.top{top:-46px}
 /* Full logo at the top of the page, brain-only logo in the shrunken menu */
 .logo img{transition:width .5s ease-in-out,height .5s ease-in-out,opacity .35s ease-in-out}.logo .mini{position:absolute;top:0;left:0;opacity:0}.top.scrolled .logo img{opacity:0}.top.scrolled .logo .mini{opacity:1}
 @media(hover:none){.tip{display:none}}
+/* Session blocks on the Lab page, and the session under each name on the home page */
+.block+.block{margin-top:38px}.session{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:18px;font-weight:600;color:var(--navy)}.session b{padding:3px 12px;border-radius:8px;background:var(--navy);color:#fff;font-size:15px;font-weight:600}.session span{margin-left:auto;font-size:14px;font-weight:500;color:#51607c}
+.batch{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#51607c}

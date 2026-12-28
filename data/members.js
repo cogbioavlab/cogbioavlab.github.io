@@ -5,6 +5,7 @@
    interests: research interests, shown in the person's box (optional)
    achievements: awards and contests, shown in the person's box (optional)
    links:  website, scholar, researchgate, orcid, linkedin, github  (all optional)
+   degree: write it like "BSc (session 2021-22)". Current members are put in session blocks from this
    topics: used by the filter buttons on the Lab page
    To move someone to Alumni, cut the block and paste it under "alumni". */
 const MEMBERS = {
@@ -50,10 +51,6 @@ const MEMBERS = {
       about: ["Predicting mental health conditions", "Deepfake audio detection using ML/DL"], topics: ["Deepfake audio", "Healthcare AI"] },
     { name: "Md. Tariqul Islam", photo: "tariqul.jpg", degree: "BSc (session 2018-19), MSc (session 2022-23)",
       about: ["Autism spectrum detection using multi-modal features", "Speech enhancement using ML/DL"], topics: ["Speech enhancement", "Healthcare AI"] },
-    { name: "Md. Tarikul Islam Sumon", photo: "sumon.jpg", role: "Software Engineer", degree: "MSc (session 2021-22)",
-      about: ["Audio-based danger detection systems"], topics: ["Audio events"] },
-    { name: "Sadia Afrin Tarin", photo: "tarin.jpg", degree: "MSc (session 2021-22)",
-      about: ["Deepfake audio detection"], topics: ["Deepfake audio"] },
   ],
 
   /* This group appears on the page and in the menu as soon as someone is added. */
@@ -61,6 +58,10 @@ const MEMBERS = {
   ],
 
   alumni: [
+    { name: "Md. Tarikul Islam Sumon", photo: "sumon.jpg", role: "Software Engineer", degree: "MSc (session 2021-22)",
+      about: ["Audio-based danger detection systems"], topics: ["Audio events"] },
+    { name: "Sadia Afrin Tarin", photo: "tarin.jpg", degree: "MSc (session 2021-22)",
+      about: ["Deepfake audio detection"], topics: ["Deepfake audio"] },
     { name: "Sakline Mustak", role: "Software Engineer", degree: "BSc in CSE (session 2017-18)",
       about: ["Building an application for speech enhancement"], topics: ["Speech enhancement"] },
     { name: "Md Fayjullah", degree: "BSc (session 2018-19)",
