@@ -85,6 +85,16 @@ const MEMBERS = {
       about: ["Deepfake Bengali speech detection"], topics: ["Deepfake audio"],
       interests: ["Speech enhancement", "Bengali speech recognition"],
       links: { linkedin: "https://www.linkedin.com/in/mdmoniruzzamanbu", github: "https://github.com/zamanmonirbu" } },
+    { name: "Sanjida Haque", degree: "MSc (session 2022-23)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"] },
+    { name: "Sadia Islam Shajne", degree: "MSc (session 2022-23)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"] },
+    { name: "Hridoy Krishna Bepari", degree: "MSc (session 2022-23)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"] },
+    { name: "Sourav Saha", degree: "MSc (session 2022-23)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"] },
+    { name: "Faisal Mia", degree: "MSc (session 2022-23)",
+      about: ["Speech processing using ML/DL"], topics: ["Speech processing"] },
   ],
 
   /* This group appears on the page and in the menu as soon as someone is added. */

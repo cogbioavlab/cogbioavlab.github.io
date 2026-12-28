@@ -24,7 +24,7 @@ const ext = 'target="_blank" rel="noopener noreferrer"';
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu">${icon("bars")}<span>Menu</span></button>
       <div id="menu"><ul>${left}</ul><ul>${right}</ul></div>
     </div></nav>
-    <a class="logo" href="index.html"><img src="images/logo.png?v=20261228y" width="144" height="144" alt="CogBioAV Lab home"><img class="mini" src="images/logo-small.png" width="144" height="144" alt=""></a>
+    <a class="logo" href="index.html"><img src="images/logo.png?v=20261229b" width="144" height="144" alt="CogBioAV Lab home"><img class="mini" src="images/logo-small.png" width="144" height="144" alt=""></a>
   </header>`);
 
   /* When the page is scrolled past the top bar, the logo shrinks into the menu (see "Scrolled header" in site.css). */
