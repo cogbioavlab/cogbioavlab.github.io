@@ -20,7 +20,7 @@
   const tag = t => `<span class="tag ${t}">${PUB_TYPES.find(x => x[0] === t)?.[3] || "Paper"}</span>`;
   const pub = (p, i, copy) => `<article class="pub"><div><h3>${p.link ? `<a href="${esc(p.link)}" ${ext}>${esc(p.title)}</a>` : esc(p.title)}</h3><p>${authors(p.authors)}</p><p class="venue">${p.conference ? "Journal: " : ""}${esc(p.venue)}</p>${p.conference ? `<p class="venue">First presented at: ${esc(p.conference)}</p>` : ""}</div>
     <div class="side"><span class="tags">${p.conference ? tag("conference") : ""}${tag(p.type)}</span>${copy ? `<button type="button" data-copy="${i}">${icon("copy")}<span>Copy citation</span></button>` : ""}</div></article>`;
-  const empty = (t, s) => `<div class="empty"><img src="images/logo.png?v=20261229b" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
+  const empty = (t, s) => `<div class="empty"><img src="images/logo.png?v=20261230a" width="96" height="96" alt=""><h2>${t}</h2><p>${s}</p></div>`;
   const all = GROUPS.flatMap(([k, , , label]) => MEMBERS[k].map(m => ({ ...m, group: k, label })));
   const piAt = all.push({ ...MEMBERS.pi[0], group: "pi", label: "Principal Investigator" }) - 1;
   const reach = m => (m.email ? `<a class="btn" href="mailto:${esc(m.email)}">${icon("envelope")}${esc(m.email)}</a>` : "") + (m.phone ? `<a href="tel:${esc(m.phone)}">${icon("phone")}${esc(m.phone)}</a>` : "");
